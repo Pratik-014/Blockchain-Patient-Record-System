@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Blockchain System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header-section">
+        <div class="header-content">
+            <h1>🏥 Blockchain Patient Record System</h1>
+            <p class="subtitle">Secure & Immutable Medical Records</p>
+        </div>
+        <button id="connectBtn" class="btn btn-primary">Connect MetaMask</button>
+        <p id="wallet" class="wallet-info"></p>
+    </header>
+
+    <div class="grid">
+
+        <!-- Add Patient -->
+        <div class="card card-elevated">
+            <h2>➕ Add Patient</h2>
+            <form class="form-group">
+                <input id="pid" class="input-field" placeholder="Patient ID" required>
+                <input id="pname" class="input-field" placeholder="Patient Name" required>
+                <input id="disease" class="input-field" placeholder="Disease" required>
+                <input id="date" class="input-field" placeholder="Admission Date" required>
+                <input id="doctor" class="input-field" placeholder="Doctor Name" required>
+                <button type="button" class="btn btn-success" onclick="addPatient()">Add Patient</button>
+            </form>
+        </div>
+
+        <!-- Discharge -->
+        <div class="card card-elevated">
+            <h2>🚪 Discharge Patient</h2>
+            <form class="form-group">
+                <input id="did" class="input-field" placeholder="Patient ID" required>
+                <button type="button" class="btn btn-danger" onclick="discharge()">Discharge</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Verify -->
+    <div class="card card-full card-elevated">
+        <h2>✓ Verify Patient Records</h2>
+        <div class="verify-row">
+            <input id="vid" class="input-field" placeholder="Enter Patient ID" required>
+            <button class="btn btn-info" onclick="verify()">Verify</button>
+        </div>
+        <div class="result-box">
+            <p id="result" class="result-text">No data yet</p>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
